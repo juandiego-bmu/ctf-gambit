@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Hello, {{ profile.username }}</h1>
+<p class="muted">role: <code>{{ profile.role }}</code> &middot; rating: <code>{{ profile.rating }}</code></p>
+
+<section class="card">
+  <h3>Recent tournaments</h3>
+  <p>You have no upcoming tournaments. Check back soon.</p>
+</section>
+
+<section class="card">
+  <h3>Engine analysis</h3>
+  <p>PGN upload coming in v2.1. The engine is already wired up server-side.</p>
+</section>
+
+{% if user.role == 'admin' %}
+<section class="card">
+  <h3>Admin tools</h3>
+  <p><a href="/admin">Open admin panel &rarr;</a></p>
+</section>
+{% endif %}
+{% endblock %}

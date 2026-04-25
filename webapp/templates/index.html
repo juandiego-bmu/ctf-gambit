@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Welcome{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Welcome back to the board.</h1>
+  <p>
+    After last year's incident we rebuilt the site from scratch.
+    New backend, proper auth, and Stockfish analysis for members.
+    Everything you had before, done right this time.
+  </p>
+  <p class="cta">
+    {% if not user %}
+      <a class="btn" href="/register">Join the club</a>
+      <a class="btn-secondary" href="/login">Member login</a>
+    {% else %}
+      <a class="btn" href="/dashboard">Go to dashboard</a>
+    {% endif %}
+  </p>
+</section>
+
+<section class="grid">
+  <div class="card">
+    <h3>Tournaments</h3>
+    <p>Round-robin, swiss, blitz nights, and online rapids.</p>
+  </div>
+  <div class="card">
+    <h3>Engine analysis</h3>
+    <p>Submit a PGN, get a Stockfish evaluation. Members only.</p>
+  </div>
+  <div class="card">
+    <h3>Ratings</h3>
+    <p>Live ELO updates. Climb the ladder.</p>
+  </div>
+</section>
+{% endblock %}

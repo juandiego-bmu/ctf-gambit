@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+<h1>Admin panel</h1>
+<p class="muted">Welcome, {{ user.sub }}.</p>
+
+<section class="card">
+  <h3>Compose announcement</h3>
+  <p>
+    Use template variables in your message: <code>{{ '{{ club_name }}' }}</code>
+    and <code>{{ '{{ date }}' }}</code> are available.
+  </p>
+  <form method="post" class="form">
+    <label>Template
+      <textarea name="template" rows="6" placeholder="Tournament at {{ '{{ club_name }}' }} on {{ '{{ date }}' }}. Be there.">{{ request.form.get('template', '') }}</textarea>
+    </label>
+    <button class="btn" type="submit">Render preview</button>
+  </form>
+
+  {% if rendered is not none %}
+  <h4>Preview</h4>
+  <div class="preview">{{ rendered|safe }}</div>
+  {% endif %}
+</section>
+{% endblock %}

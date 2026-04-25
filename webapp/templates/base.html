@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Gambit{% endblock %} | Knight's Path Chess Club</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="piece">&#9822;</span>
+      <a href="/">Gambit</a>
+      <span class="tag">tournaments &amp; analysis</span>
+    </div>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      {% if user %}
+        <a href="/dashboard">Dashboard</a>
+        {% if user.role == 'admin' %}<a href="/admin">Admin</a>{% endif %}
+        <a href="/logout">Logout ({{ user.sub }})</a>
+      {% else %}
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    <small>&copy; Knight's Path Chess Club &middot; rebuilt on Gambit v2.0 by <em>Hikaru Consulting</em></small>
+  </footer>
+</body>
+</html>

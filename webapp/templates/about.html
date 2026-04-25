@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<h1>About Gambit</h1>
+<p>
+  Gambit is version 2 of the Knight's Path Chess Club site.
+  The old one got hacked (long story), so Magnus brought in
+  <em>Hikaru Consulting</em> to redo the whole thing properly.
+</p>
+
+<h2>Stack</h2>
+<ul>
+  <li>Python 3 / Flask</li>
+  <li>SQLite (keeps things simple)</li>
+  <li>JWT (HS256) for sessions</li>
+  <li>Stockfish for engine analysis</li>
+</ul>
+
+<h2>From the contractor</h2>
+<blockquote>
+  "Solid auth, clean API, proper templates. You guys are set."
+  <br>-- Hikaru, lead engineer
+</blockquote>
+
+<h2>Roadmap</h2>
+<ul>
+  <li>v2.0 -- auth, dashboard, admin announcements <em>(shipped)</em></li>
+  <li>v2.1 -- PGN upload &amp; engine analysis <em>(in progress)</em></li>
+  <li>v2.2 -- tournament brackets</li>
+</ul>
+{% endblock %}
